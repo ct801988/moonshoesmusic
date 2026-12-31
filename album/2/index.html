@@ -35,8 +35,8 @@ main{min-height:0;padding:12px 3vw;background:none}main section:first-child{disp
 .face img{object-fit:fill}
 @media(max-width:760px){main{padding:0}main section:first-child{display:contents}#stage{height:49vh}}
 main{min-height:98svh}#stage{height:calc(100svh - 168px)}@media(max-width:760px){#stage{height:calc(100svh - 230px)}} </style>
-<main><section><small class="artist">Moonshoes</small><h1>Inherently Me</h1><small>Thompson Soundworks &nbsp; / &nbsp; TSW002</small><p>12-inch LP &nbsp; · &nbsp; 33⅓ RPM &nbsp; · &nbsp; 12 tracks</p>
-<nav aria-label="View artwork"><button><img src="1.webp" alt="">Covers</button><button><img src="3.webp" alt="">Inner sleeves</button><button><img src="5.webp" alt="">Vinyl</button></nav><a class="buy" target="_blank" rel="noopener" href="https://elasticstage.com/moonshoes/releases/inherently-me-album">Buy vinyl on elasticStage ↗</a></section>
+<main><section><small class="artist">Moonshoes</small><h1>Inherently Me</h1><small>Thompson Soundworks &nbsp; · &nbsp; TSW002</small><p>12-inch LP &nbsp; · &nbsp; 33⅓ RPM &nbsp; · &nbsp; 12 tracks</p>
+<nav aria-label="View artwork"><button><img src="1.webp" alt="">Covers</button><button><img src="3.webp" alt="">Inner Sleeves</button><button><img src="5.webp" alt="">Vinyl</button></nav><a class="buy" target="_blank" rel="noopener" href="https://elasticstage.com/moonshoes/releases/inherently-me-album">Buy vinyl on elasticStage ↗</a></section>
 <section><div id="stage" tabindex="0" aria-label="Album viewer. Plus and minus zoom. Arrow keys rotate at 100% and move enlarged artwork. Hold Shift to rotate while zoomed."><div id="pan"><div id="group"></div></div></div>
 <div id="status" aria-live="polite"></div>
 <div class="tools"><button id="flip">↻ &nbsp; Flip</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">＋</button><button id="reset">Reset</button></div>
@@ -64,7 +64,7 @@ function travel(p,q,time,done){tween(time,t=>{place(p.map((a,j)=>a+(q[j]-a)*t));
 let touchMode=matchMedia('(pointer: coarse)').matches,wasZoomed,hintTimer;
 function updateHint(){
  const zoomed=z>1,hint=$('hint');
- const message=zoomed?'Drag to move · Reset to rotate':touchMode?'Drag to rotate · Pinch to zoom':'Drag to rotate · Scroll to zoom';
+ const message=zoomed?'Drag To Move · Reset To Rotate':touchMode?'Drag To Rotate · Pinch To Zoom':'Drag To Rotate · Scroll To Zoom';
  if(hint.textContent!==message)hint.textContent=message;
  if(wasZoomed!==undefined&&wasZoomed!==zoomed){
   clearTimeout(hintTimer);hint.classList.add('highlight');
@@ -85,8 +85,8 @@ parts.forEach((el,n)=>{
  el.children[0].hidden=back;el.children[1].hidden=!back;
  if(n===2)el.style.clipPath='inset(0 0 '+Math.max(0,100*(1+current[6]-current[4]))+'% 0)';
 });
-$('status').textContent=(back?['Back cover','Back · Side B','Back · Side B']:['Front cover','Front · Side A','Front · Side A'])[mode]+'   /   '+Math.round(z*100)+'%';
-$('flip').textContent='↻  '+(mode===0?(back?'Show front':'Show back'):(back?'Flip to Side A':'Flip to Side B'))
+$('status').textContent=(back?['Back Cover','Back · Side B','Back · Side B']:['Front Cover','Front · Side A','Front · Side A'])[mode]+' · '+Math.round(z*100)+'%';
+$('flip').textContent='↻  '+(mode===0?(back?'Show Front':'Show Back'):(back?'Flip To Side A':'Flip To Side B'))
 }
 function show(i){parts.forEach((el,n)=>el.hidden=n>i)}
 function select(i,instant=false){

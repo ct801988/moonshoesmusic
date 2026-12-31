@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+ <g fill="none" stroke="#170d05" stroke-width="2.5" stroke-linecap="round">
+  <circle cx="60" cy="60" r="57"/>
+  <path d="M17 77A47 47 0 0 1 44 16M103 77A47 47 0 0 0 76 16M48 35v6a12 12 0 0 0 24 0v-6M60 54v12M51 67q9-4 18 0Z"/>
+  <rect x="53" y="12" width="14" height="35" rx="7" fill="#170d05"/>
+  <path d="M54 23h12M54 28h12M54 33h12" stroke="#deb371" stroke-width="2"/>
+ </g>
+ <g fill="#100b05" font-family="Arial,sans-serif" text-anchor="middle" font-weight="bold">
+  <text x="60" y="86" font-size="15.5" textLength="88" lengthAdjust="spacingAndGlyphs">THOMPSON</text>
+  <text x="60" y="98" font-size="10" textLength="72" lengthAdjust="spacingAndGlyphs">SOUNDWORKS</text>
+ </g>
+</svg>
