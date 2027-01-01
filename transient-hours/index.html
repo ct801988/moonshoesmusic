@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moonshoes – Transient Hours</title>
+<link rel="canonical" href="https://moonshoesmusic.com/transient-hours/">
+<link rel="icon" sizes="16x16" href="/favicon-16.png"><link rel="icon" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/room.css?v=41">
+<body>
+<div id="pageScroll">
+<header><a href="/" aria-label="Moonshoes home"><img src="/logo.webp" alt="Moonshoes"></a>
+<nav id="nav"><a href="/albums/">Albums</a><a href="/videos/">Videos</a><a href="/natures-company/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-.13em;margin-right:6px"><path d="M12 6Q8 3 2 4v14q6-1 10 2 4-3 10-2V4q-6-1-10 2v14"/></svg>Nature’s Company</a><a href="/about/">About</a></nav>
+<div class="mobile"><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div></header>
+<main><div id="room">
+<h1>The Moonshoes Listening Room</h1>
+
+<div id="shelf"></div><div aria-hidden="true" class="floorEdge"></div>
+<button class="arrow prev mobile" aria-label="Previous album">‹</button><button class="arrow next mobile" aria-label="Next album">›</button>
+<button class="spot" data-go="book" style="left:4%;top:59%;width:9%;height:11%">Nature’s Company</button><div class="tabletop" aria-hidden="true"><i></i></div><div class="cloth" aria-hidden="true">Nature’s<br>Company<span>Chad Thompson</span></div>
+<button class="spot" data-go="about" style="left:69%;top:57%;width:11%;height:7%">About Moonshoes</button>
+<button class="spot" data-go="albums" style="left:37%;top:65%;width:54%;height:17%">All Albums</button>
+<button class="spot" data-go="light" style="left:7%;top:28%;width:9%;height:14%">Dim Lights</button>
+<button class="spot" data-go="videos" style="left:83%;top:59%;width:5%;height:6%">Videos</button>
+<div id="platterPatch" aria-hidden="true"></div><div id="deck" aria-hidden="true"><div id="wax" hidden><img alt=""></div><svg class="pickup" viewBox="0 0 160 40" preserveAspectRatio="none">
+<defs><linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#302923"/><stop offset=".32" stop-color="#bca98b"/><stop offset=".6" stop-color="#7d766d"/><stop offset="1" stop-color="#312c29"/></linearGradient></defs>
+<g id="pivot"><path id="armShade" stroke="#100c09" opacity=".5" stroke-width="3"/>
+<g id="tube"><rect x="0" y="-1.3" height="2.6" width="1" fill="url(#alloy)" stroke="#211b17" stroke-width=".35"/><rect width="5" y="-1.9" height="3.8" rx=".7" fill="url(#alloy)"/></g>
+<g id="tip"><path d="M-2 1v2" stroke="#bca687" stroke-width=".6"/><path d="M-4 -1.5H3L4 .5 2 1.6H-4Z" fill="#1a1918" stroke="#0b0909" stroke-width=".55"/><path d="M-4 -1.45H2" stroke="#99866a" stroke-width=".6"/></g>
+<ellipse rx="2.4" ry="1.65" fill="url(#alloy)"/></g></svg></div><button class="spot" data-go="listen" style="left:50%;top:50%;width:18%;height:14%">Song Previews</button>
+</div></main><article id="page" hidden></article>
+</div>
+<footer><section hidden id="queue" aria-label="Song Previews"></section><div class="controls"><button id="play" aria-label="Start preview"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path class="startGlyph" d="M6 4L21 12 6 20Z"/><path class="stopGlyph" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><button data-go="listen" id="song" aria-expanded="false" aria-controls="queue">Song Previews</button><input hidden type="range" aria-label="Preview position" min="0" max="45" value="0" id="seek" step=".1"><button hidden id="prevTrack" aria-label="Previous preview"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M15 2L3 9l12 7Z"/></svg></button><button hidden id="skip" aria-label="Next preview"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 2l12 7L3 16Z"/></svg></button></div><div id="links"></div></footer>
+<dialog aria-labelledby="heading"><button id="closeBtn" aria-label="Close">×</button><div id="content"></div></dialog>
+<audio id="audio"></audio>
+<script src="/bass.js"></script><script src="/room.js?v=41"></script></body></html>

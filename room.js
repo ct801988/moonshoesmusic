@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'), content=$('#content'), audio=$('audio'),room=$('#room'),nav=$('#nav'),menu=$('#menu'),play=$('#play'),seek=$('#seek')
-const names=['Moonshoes & Marionettes','Inherently Me','Transient Hours'], covers=['album/1.webp','album/2/1.webp','album/3/1.webp']
+const names=['Moonshoes & Marionettes','Inherently Me','Transient Hours'], covers=['/album/1.webp','/album/2/1.webp','/album/3/1.webp']
 const tracks=['','Brand New Day|Small Town Traveler|Coastline Love Affair|Make Someday Tonight|Copilot|Highway 35|Nothing To Report|You As You|Old Dirt Road|Unnatural Disaster|Yours In The Morning|There’s Gonna Be A Day','Greenback Fallacy|Left for Brooklyn|Borrowed Time Café|Just Hold On|Hurry Kills Presence|Unknown Up Ahead|Millionaires in Make Believe|I Choose You|Where Are Those Nights|You Can Stay|Don’t Wait Up on Me|What If I Could']
 const videos=['Coastline Love Affair','Moonshoes and Marionettes','Don’t Be Scared Daddy','Millionaires in Make Believe','Homesick for the Future'],ids=['yq1t8xVD9GM','SHwItvth4SM','sSN-GWsNNg4','_yszD95Iu-c','sIIRFZJw9Ro']
 const services={'Spotify':'open.spotify.com/artist/3p0NtW15t7tw3GrRLcbaYE','Apple Music':'music.apple.com/us/artist/moonshoes/1894727751','YouTube':'www.youtube.com/@moonshoesmusic','Amazon Music':'music.amazon.com/artists/B0GZ31MZQV/moonshoes'}
@@ -44,15 +44,15 @@ function otherAlbums(i,position){
  if(position==='bottom'&&matchMedia('(max-width:820px),(max-aspect-ratio:10/11)').matches){
   return '<nav class="other footCycle" aria-label="Other albums">'+[-1,1].map(step=>{
    const k=(i+step+3)%3
-   return '<a class="'+(step<0?'earlier':'later')+'" href="#'+routes[k]+'">'+names[k]+'</a>'
+   return '<a class="'+(step<0?'earlier':'later')+'" href="'+paths[routes[k]]+'">'+names[k]+'</a>'
   }).join('')+'</nav>'
  }
- const links=names.map((name,k)=>k===i?'':'<a class="'+(k<i?'earlier':'later')+'" href="#'+routes[k]+'">'+name+'</a>').filter(Boolean)
+ const links=names.map((name,k)=>k===i?'':'<a class="'+(k<i?'earlier':'later')+'" href="'+paths[routes[k]]+'">'+name+'</a>').filter(Boolean)
  return '<nav class="other" aria-label="Other albums, '+position+'">'+links.join('<span aria-hidden="true">·</span>')+'</nav>'
 }
-function openAlbum(i){choose(i);location.hash=routes[i]}
+function openAlbum(i){choose(i);navigate(routes[i])}
 const lengths=['4:20 3:21 3:12 3:54 3:42 3:15 3:24 3:27 3:18 3:22 2:39 3:58','2:44 4:14 3:24 3:27 3:16 3:32 3:28 3:22 3:17 3:30 3:16 3:15','3:14 2:53 4:24 3:40 3:39 3:30 3:07 3:06 3:15 3:09 3:28 2:35']
-const roots=['album/','album/2/','album/3/']
+const roots=['/album/','/album/2/','/album/3/']
 function outlets(i){
  const playlist=['OLAK5uy_lBxff-Iohe_k4YWOmm8RGfmFKU3plQ9CU','OLAK5uy_mHqGNEv0bzerZM8_JT9YeJUI6EAo1Yaws','OLAK5uy_keCawap0k-mN3483YRInTPipdoPFhf7nM'][i]
  return '<div class="outlets"><small>FIND ALBUM ON</small><div class="stores">'+link('open.spotify.com/album/'+['3Hoh4sS7MCTVmEPXvpmNQs','6odzNS1VSB6AQnQ6RyR8KQ','1Ji9Dsef5KRy5SVXJDopCt'][i],'Spotify')+'<span aria-hidden="true">·</span>'+link('music.apple.com/us/album/'+['moonshoes-and-marionettes/6770265767','inherently-me/6840860749','transient-hours/6840874026'][i],'Apple Music')+'<span aria-hidden="true">·</span>'+link('music.youtube.com/playlist?list='+playlist,'YouTube Music')+'<span aria-hidden="true">·</span>'+link('music.amazon.com/albums/'+['B0H23L7NNZ','B0HTB1RSNT','B0HTB8NMGG'][i],'Amazon Music')+'</div><div>'+link('elasticstage.com/moonshoes/releases/'+['moonshoes-and-marionettes','inherently-me','transient-hours'][i]+'-album','Buy Vinyl','action external')+'</div></div>'
@@ -63,7 +63,7 @@ function songs(i){
  return '<li><span>'+String(j+1).padStart(2,'0')+'</span>'+(preview<0?n:'<button title="Play 45-second preview" data-preview="'+preview+'"><svg class="mini" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" stroke="#897860" fill="#101014"/><g class="glints" fill="#a9a6a1" opacity=".72"><path d="M5 4A10.63 10.63 0 0 1 9 1.8L12 12Z"/><path d="M19 20A10.63 10.63 0 0 1 15 22.2L12 12Z"/></g><circle cx="12" cy="12" r="9" fill="none" stroke="#353333"/><circle cx="12" cy="12" r="7" fill="#f6cb90"/><path class="startGlyph" d="M9.4 8L16.5 12 9.4 16Z"/><path class="stopGlyph" d="M9 8.5h2v7H9zM13 8.5h2v7h-2z"/></svg>'+n+'</button>')+'<time>'+lengths[i].split(' ')[j]+'</time></li>'
  }).join('')+'</ol></section>').join('')+'</div>'
 }
-function catalog(){return '<h2>Albums</h2><div class="grid">'+names.map((n,i)=>'<section><a href="#'+routes[i]+'"><img src="'+covers[i]+'" alt=""><small>TSW00'+(i+1)+' · 12 TRACKS</small><h3>'+n+'</h3></a><a class="detail action" href="#'+routes[i]+'">Explore Album →</a>'+songs(i)+outlets(i)+'</section>').join('')+'</div>'}
+function catalog(){return '<h2>Albums</h2><div class="grid">'+names.map((n,i)=>'<section><a href="'+paths[routes[i]]+'"><img src="'+covers[i]+'" alt=""><small>TSW00'+(i+1)+' · 12 TRACKS</small><h3>'+n+'</h3></a><a class="detail action" href="'+paths[routes[i]]+'">Explore Album →</a>'+songs(i)+outlets(i)+'</section>').join('')+'</div>'}
 const videoAlbums=[1,0,0,2,0]
 function thumb(j){
  return '<img alt="" src="https://i.ytimg.com/vi/'+ids[j]+'/mqdefault.jpg" onerror="this.onerror=null;this.src=\''+roots[videoAlbums[j]]+([1,1,2,1,3][j])+'.webp\'">'
@@ -118,7 +118,7 @@ function readSleeve(i,k){
 }
 const landscapeTouch=matchMedia('(any-pointer:coarse) and (orientation:landscape) and (max-height:500px) and (min-width:480px) and (max-width:1000px)')
 let requested=null,selected=0
-function watchVideo(j){requested=j;location.hash='videos'}
+function watchVideo(j){requested=j;navigate('videos')}
 function setTheater(wide){
  const scene=$('.scene'),control=$('#resizeTV')
  if(!scene||!control)return
@@ -153,7 +153,8 @@ let coverAnchor
 function route(){
 
 queueOpen(false)
-const key=location.hash.slice(1),i=routes.indexOf(key)
+const key=currentSection(),i=routes.indexOf(key)
+$('link[rel=canonical]').href='https://moonshoesmusic.com'+paths[key]
 if(dialog.open)dialog.close()
 toggleMenu(false)
 const home=i<0&&!['albums','videos','about','book'].includes(key)
@@ -175,7 +176,7 @@ if(key==="about")text=`<section class="story notebook"><small>THE SONGWRITER’S
 <p><em>— Chad Thompson</em></p>
 <div class="credit">Moonshoes · A Thompson Soundworks Project · <span>℗ &amp; © 2026 Chad Thompson</span></div></section>`
 if(key==='book')text='<div class="story"><small>BOOK ONE · MUSIC BY MOONSHOES</small><h2>Nature’s Company</h2><p>Twelve illustrated stories, each with a song of its own.</p><p>The book companion is in development. Families will be able to listen to all twelve songs without a subscription.</p></div>'
-const back='<a class="back" href="#home">← Listening Room</a>'
+const back='<a class="back" href="/">← Listening Room</a>'
 page.innerHTML=home?'':(i>=0?'<div class="albumHeader">'+back+otherAlbums(i,'top')+'</div>':back)+text
 document.title='Moonshoes – '+(i>=0?names[i]:({book:'Nature’s Company',videos:'Videos',about:'About',albums:'Albums'})[key]||'Listening Room')
 if(i>=0){
@@ -186,7 +187,7 @@ if(i>=0){
  for(const step of [-1,1]){
   const k=(i+step+names.length)%names.length
   const a=document.createElement('a')
-  a.href='#'+routes[k];a.className='cycle '+(step<0?'before':'after')
+  a.href=paths[routes[k]];a.className='cycle '+(step<0?'before':'after')
   a.setAttribute('aria-label',(step<0?'Previous album, ':'Next album, ')+names[k])
   a.textContent=step<0?'‹':'›'
   a.onclick=e=>{
@@ -220,7 +221,7 @@ function setDim(on){
  lamp.setAttribute('aria-label',on?'Restore Lights':'Dim Lights')
  lamp.setAttribute('aria-pressed',String(on))
 }
-const actions={albums(){location.hash='albums'},videos(){location.hash='videos'},about(){location.hash='about'},book(){location.hash='book'},
+const actions={albums(){navigate('albums')},videos(){navigate('videos')},about(){navigate('about')},book(){navigate('book')},
 light(){setDim(!room.classList.contains('dim'))},
 listen(){queueOpen(queue.hidden)}
 }
@@ -397,7 +398,7 @@ function cue(j,count=clips.length){
  idx=j;choose(clip.album);transport();seek.value=0
  if(changed&&delay&&singleCover())cards[clip.album].firstChild.animate([{transform:"perspective(600px) rotateY(-80deg)"},{transform:"perspective(600px) rotateY(0deg)"}],{duration:220,easing:"ease-out"})
  lead=delay/1000
- audio.src=clip.file+(delay?'-'+delay:'')+'.mp3'
+ audio.src='/'+clip.file+(delay?'-'+delay:'')+'.mp3'
  startAudio(delay);reflect()
  placeDisc(clip.album,delay,same)
  if(changed&&delay&&singleCover())wax.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],220)
@@ -419,7 +420,45 @@ audio.onended=()=>{if(remaining>1)cue((idx+1)%clips.length,remaining-1);else{spi
 play.onclick=()=>{if(idx<0)return cue(firstClip(compact.matches&&!$('main').hidden?current:0));if(!audio.paused)stopPreview();else{silenceVideo();startAudio()}}
 prevTrack.onclick=()=>cue((idx+clips.length-1)%clips.length)
 nextTrack.onclick=()=>cue((idx+1)%clips.length)
-window.addEventListener('hashchange',route);route()
+// Real directory entries support fresh requests on static hosting.
+// Internal navigation retains the document and the playing audio element.
+const paths={
+  "home": "/",
+  "albums": "/albums/",
+  "videos": "/videos/",
+  "about": "/about/",
+  "book": "/natures-company/",
+  "marionettes": "/moonshoes-and-marionettes/",
+  "inherently-me": "/inherently-me/",
+  "transient-hours": "/transient-hours/"
+}
+function sectionFor(path){
+ return Object.keys(paths).find(k=>paths[k]===path)
+}
+function currentSection(){
+ const legacy=location.hash.slice(1)
+ const key=Object.hasOwn(paths,legacy)?legacy:sectionFor(location.pathname.replace(/index[.]html$/,'').replace(/\/?$/,'/'))||'home'
+ if(Object.hasOwn(paths,legacy)||location.pathname!==paths[key])
+  history.replaceState(null,'',paths[key]+location.search)
+ return key
+}
+function navigate(key){
+ toggleMenu(false)
+ if(location.pathname===paths[key]&&!location.hash)return
+ history.pushState(null,'',paths[key]+location.search)
+ route()
+ fitPhoneMedia()
+}
+document.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+ const a=event.target.closest('a[href]')
+ if(!a||a.target||a.origin!==location.origin||a.hash||a.hasAttribute('download'))return
+ const key=sectionFor(a.pathname)
+ if(key){event.preventDefault();navigate(key)}
+})
+window.addEventListener('popstate',()=>{route();fitPhoneMedia()})
+window.addEventListener('hashchange',()=>{if(location.hash){route();fitPhoneMedia()}})
+route()
 const drivers=[48.05,65.82].map(x=>{
  const el=document.createElement('div');el.className='woofer';el.style.setProperty('--center',x+'cqw');room.append(el);return el
 })
@@ -448,6 +487,6 @@ function fitPhoneMedia(){
  const screen=page.querySelector('.scene #screen')
  page.classList.toggle('gutter',!!screen && screen.getBoundingClientRect().left>=128)
 }
-for(const event of ['resize','hashchange','pageshow'])window.addEventListener(event,fitPhoneMedia)
+for(const event of ['resize','pageshow'])window.addEventListener(event,fitPhoneMedia)
 landscapeTouch.addEventListener('change',fitPhoneMedia)
 fitPhoneMedia()
