@@ -76,7 +76,7 @@ function picks(i){
  return '<div class="list">'+videos.map((n,j)=>i!=null&&i!==videoAlbums[j]?'':'<button onclick="'+(i==null?'video('+j+',false)':'watchVideo('+j+')')+'">'+thumb(j)+'<span>'+(i==null?videoCaption(n,j):n)+'</span></button>').join('')+'</div>'
 }
 function album(i){
- return '<div class="record" data-album="'+i+'"><div><button id="zoom" aria-label="Enlarge artwork"><img src="'+covers[i]+'" alt="'+names[i]+'"></button><div class="switch"><button aria-pressed="true">Front Cover</button><button aria-pressed="false">Back Cover</button></div></div><section><small>MOONSHOES</small><h2>'+names[i]+'</h2><small>Thompson Soundworks · TSW00'+(i+1)+' · 12″ LP · 33⅓ RPM</small><p>'+notes[i]+'</p><div class="albumActions"><button class="action" data-preview="'+firstClip(i)+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="startGlyph" d="M5 3L21 12 5 21Z"/><path class="stopGlyph" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>Preview</button><button class="action" id="songs">12 Tracks ↓</button><button class="action" id="view">Explore Vinyl ↓</button><button class="action" onclick="document.getElementById(\'related\').scrollIntoView()">Music Videos ↓</button></div><span class="feedback" role="status"></span>'+outlets(i)+'</section></div><section id="tracks"><h3>Track List</h3>'+songs(i)+'</section><section id="vinyl"><h3>Explore Vinyl</h3><iframe class="viewer" title="Interactive vinyl edition" src="'+roots[i]+'index.html"></iframe><div class="read"><span>Read Lyrics</span><button class="action" onclick="readSleeve('+i+',3)">Side A</button><button class="action" onclick="readSleeve('+i+',4)">Side B</button></div></section><section id="related"><h3>Videos From This Album</h3>'+picks(i)+'</section>' + otherAlbums(i,'bottom')
+ return '<div class="record" data-album="'+i+'"><div><button id="zoom" aria-label="Enlarge artwork"><img src="'+covers[i]+'" alt="'+names[i]+'"></button><div class="switch"><button aria-pressed="true">Front Cover</button><button aria-pressed="false">Back Cover</button></div></div><section><small>MOONSHOES</small><h2>'+names[i]+'</h2><small>Thompson Soundworks · TSW00'+(i+1)+' · 12″ LP · 33⅓ RPM</small><p>'+notes[i]+'</p><div class="albumActions"><button class="action" data-preview="'+firstClip(i)+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="startGlyph" d="M5 3L21 12 5 21Z"/><path class="stopGlyph" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>Preview</button><button class="action" id="songs">12 Tracks ↓</button><button class="action" id="view">Explore Vinyl ↓</button><button class="action" onclick="document.getElementById(\'related\').scrollIntoView()">Music Videos ↓</button></div><span class="feedback" role="status"></span>'+outlets(i)+'</section></div><section id="tracks"><h3>Track List</h3>'+songs(i)+'</section><section id="vinyl"><h3>Explore Vinyl</h3><iframe class="viewer" title="Interactive vinyl edition" src="'+roots[i]+'index.html?v=38"></iframe><div class="read"><span>Read Lyrics</span><button class="action" onclick="readSleeve('+i+',3)">Side A</button><button class="action" onclick="readSleeve('+i+',4)">Side B</button></div></section><section id="related"><h3>Videos From This Album</h3>'+picks(i)+'</section>' + otherAlbums(i,'bottom')
 }
 function readSleeve(i,k){
  show(names[i]+' · Side '+(k===3?'A':'B'),'<div class="tools"><button aria-label="Zoom out">−</button><output>100%</output><button aria-label="Zoom in">+</button><button>Reset</button><small>Scroll Or Pinch To Zoom · Drag To Move</small></div><div class="reader" tabindex="0" aria-label="Lyrics. Use plus and minus to zoom and arrow keys to move."><img src="'+roots[i]+k+'.png" alt="Printed lyrics"></div>')
@@ -116,6 +116,7 @@ function readSleeve(i,k){
  const observer=new ResizeObserver(draw);observer.observe(area);observer.observe(img)
  dialog.addEventListener('close',()=>observer.disconnect(),{once:true});draw()
 }
+const landscapeTouch=matchMedia('(any-pointer:coarse) and (orientation:landscape) and (max-height:500px) and (min-width:480px) and (max-width:1000px)')
 let requested=null,selected=0
 function watchVideo(j){requested=j;location.hash='videos'}
 function setTheater(wide){
@@ -127,9 +128,10 @@ function setTheater(wide){
  control.setAttribute('aria-expanded',String(wide))
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setTheater(false)})
+const scrollHost=()=>landscapeTouch.matches&&!page.hidden?$('#pageScroll'):window
 function video(i,start=false){
+ page.classList.remove('videoPlaying')
  selected=i
- stopPreview()
  const resize=$('#resizeTV')
  resize.hidden=false
  setTheater(false)
@@ -140,7 +142,7 @@ function video(i,start=false){
  frame.allowFullscreen=true
  frame.referrerPolicy='strict-origin-when-cross-origin'
  const phoneCinema=shortWide.matches&&matchMedia("(any-pointer:coarse)").matches
- if(phoneCinema)window.scrollTo(0,0)
+ if(phoneCinema)scrollHost().scrollTo(0,0)
  frame.src='https://www.youtube-nocookie.com/embed/'+ids[i]+'?playsinline=1&fs='+((compact.matches||phoneCinema)?1:0)+'&enablejsapi=1&origin='+encodeURIComponent(location.origin)
  $('#screen').replaceChildren(frame)
  // Stop any preview resumed while the embedded player was loading.
@@ -161,7 +163,6 @@ page.className=key==='book'?'nature':''
 let text=''
 if(i>=0)text=album(i)
 if(key==='albums')text=catalog()
-if(key==='book')stopPreview()
 if(key==='videos'){
  page.className='cinema'
  text='<div class="scene"><div class="tv"><div id="screen"></div><button id="resizeTV" hidden aria-controls="screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M14 20h6v-6"/></svg><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h6V3M15 3v6h6M3 15h6v6M15 21v-6h6"/></svg>Return to TV</span></button></div></div>'+picks()
@@ -176,7 +177,7 @@ if(key==="about")text=`<section class="story notebook"><small>THE SONGWRITER’S
 if(key==='book')text='<div class="story"><small>BOOK ONE · MUSIC BY MOONSHOES</small><h2>Nature’s Company</h2><p>Twelve illustrated stories, each with a song of its own.</p><p>The book companion is in development. Families will be able to listen to all twelve songs without a subscription.</p></div>'
 const back='<a class="back" href="#home">← Listening Room</a>'
 page.innerHTML=home?'':(i>=0?'<div class="albumHeader">'+back+otherAlbums(i,'top')+'</div>':back)+text
-document.title=(i>=0?names[i]:({book:'Nature’s Company',videos:'Videos',about:'About',albums:'Albums'})[key]||'Listening Room')+' · Moonshoes'
+document.title='Moonshoes – '+(i>=0?names[i]:({book:'Nature’s Company',videos:'Videos',about:'About',albums:'Albums'})[key]||'Listening Room')
 if(i>=0){
  const zoom=$('#zoom')
  const wrap=document.createElement('div')
@@ -210,8 +211,8 @@ reflect()
 const anchor=coverAnchor
 coverAnchor=null
 if(anchor?.album===i){
- window.scrollBy(0,$('#zoom').getBoundingClientRect().top-anchor.top)
-}else window.scrollTo(0,0)
+ scrollHost().scrollBy(0,$('#zoom').getBoundingClientRect().top-anchor.top)
+}else scrollHost().scrollTo(0,0)
 }
 function setDim(on){
  room.classList.toggle('dim',on)
@@ -226,8 +227,9 @@ listen(){queueOpen(queue.hidden)}
 document.querySelectorAll('[data-go]').forEach(b=>{if(b.classList.contains('spot'))b.setAttribute('aria-label',b.textContent);b.onclick=()=>actions[b.dataset.go]()})
 const queue=$('#queue'),song=$('#song'),wax=$('#wax'),deck=$('#deck')
 const shortWide=matchMedia('(orientation:landscape) and (max-height:500px) and (min-width:480px) and (max-width:1000px)')
+shortWide.addEventListener("change",()=>{if(!shortWide.matches&&compact.matches)setDim(false)})
 const compact=matchMedia('(max-width:820px),(max-aspect-ratio:10/11)'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
-compact.addEventListener("change",()=>{if(compact.matches)setTheater(false)})
+compact.addEventListener("change",()=>{if(compact.matches){setTheater(false);if(!shortWide.matches)setDim(false)}})
 roots.forEach(path=>{const label=new Image();label.src=path+'5.webp'})
 // Each preview has a zero-based track position and an audio filename stem.
 // List clips in listening order. Provide both lead-in variants for each clip.
@@ -282,7 +284,14 @@ let idx=-1,flight,seq=0
 function queueOpen(open){queue.hidden=!open;song.setAttribute('aria-expanded',open)}
 const prevTrack=$('#prevTrack'),nextTrack=$('#skip')
 queue.innerHTML='<small>PREVIEWS · 45 SEC</small>'+clips.map((c,j)=>'<button type="button" data-track="'+j+'"><small>'+names[c.album]+'</small><span><svg class="mini" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" stroke="#897860" fill="#101014"/><g class="glints" fill="#a9a6a1" opacity=".72"><path d="M5 4A10.63 10.63 0 0 1 9 1.8L12 12Z"/><path d="M19 20A10.63 10.63 0 0 1 15 22.2L12 12Z"/></g><circle cx="12" cy="12" r="9" fill="none" stroke="#353333"/><circle cx="12" cy="12" r="7" fill="#f6cb90"/><path class="startGlyph" d="M9.4 8L16.5 12 9.4 16Z"/><circle cx="12" cy="12" r="1.5"/></svg>'+c.title+'</span></button>').join('')
-queue.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>{queueOpen(false);toggleClip(j)}))
+queue.querySelectorAll('[data-track]').forEach((b,j)=>b.addEventListener('click',()=>{queueOpen(false);toggleClip(j)}))
+const closeQueue=document.createElement("button")
+closeQueue.id="closeQueue"
+closeQueue.type="button"
+closeQueue.setAttribute("aria-label","Close song previews")
+closeQueue.textContent="×"
+closeQueue.onclick=()=>{queueOpen(false);song.focus({preventScroll:true})}
+queue.prepend(closeQueue)
 // Move the live input with its existing handlers on rotation.
 function placeSeek(){
  if(shortWide.matches)queue.prepend(seek)
@@ -294,7 +303,7 @@ let lead=0,slide
 function transport(){
  prevTrack.hidden=nextTrack.hidden=seek.hidden=idx<0
  song.textContent=idx<0?'Song Previews':clips[idx].title
- queue.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))
+ queue.querySelectorAll('[data-track]').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))
 }
 document.addEventListener('click',e=>{if(!e.target.closest('#queue,[data-go=listen]'))queueOpen(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')queueOpen(false)})
@@ -357,7 +366,17 @@ window.addEventListener('message',e=>{
  if(e.origin!=='https://www.youtube-nocookie.com'||e.source!==$('#screen iframe')?.contentWindow)return
  let data
  try{data=JSON.parse(e.data)}catch{return}
- if((data.info?.playerState===1||data.event==='onStateChange'&&data.info===1)&&!audio.paused)stopPreview()
+ if(data?.event==='onReady'){
+  e.source.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange']}),e.origin)
+ }
+ const state=data?.event==='onStateChange'?data.info:data?.info?.playerState
+ if(state===1){
+  if(!audio.paused)stopPreview()
+  if(!queue.hidden)queueOpen(false)
+  page.classList.add('videoPlaying')
+ }else if([-1,0,2,5].includes(state)||data?.event==='onError'){
+  page.classList.remove('videoPlaying')
+ } // Buffering preserves the previous visibility.
 })
 function stopPreview(){
  seq++;audio.pause();spin(false);flight?.finish();slide?.finish()
@@ -417,7 +436,6 @@ requestAnimationFrame(pulse)
 
 // A phone's browser bars may retract as the visitor scrolls. Refit on
 // width or orientation changes, but never enlarge media mid-scroll.
-const landscapeTouch=matchMedia('(any-pointer:coarse) and (orientation:landscape) and (max-height:500px) and (min-width:480px) and (max-width:1000px)')
 let fittedWidth=0,entryHeight=0
 function fitPhoneMedia(){
  if(!landscapeTouch.matches){

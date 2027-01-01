@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moonshoes &amp; Marionettes · Vinyl Room</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moonshoes – Moonshoes &amp; Marionettes</title>
+<link rel="icon" sizes="16x16" href="../favicon-16.png"><link rel="icon" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08090e;color:#fff4df;font:15px system-ui;--gold:#f6c380}header,footer,.tools,nav,.row{display:flex;align-items:center;justify-content:space-between}header,footer{margin:0 5vw;border-bottom:1px solid #ffffff20;height:82px}header img{width:182px;mix-blend-mode:screen}header div{overflow:hidden;display:grid;align-content:center;height:76px}small,footer{font:11px monospace;color:var(--gold);letter-spacing:2px;text-transform:uppercase}main{display:grid;grid-template-columns:32% 68%;align-items:center;min-height:calc(100svh - 150px);padding:2vh 3vw 2vh 6vw;background:radial-gradient(ellipse at 73% 45%,#413041 0%,#161a2b 28%,transparent 65%)}
 h1{font:normal clamp(36px,4.35vw,80px)/1.02 Georgia;letter-spacing:-.045em;margin:20px 0}i{color:var(--gold)}p{color:#b5b2bb;font-size:14px;margin:16px 0 32px}button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}button:hover,a:hover{color:var(--gold)}nav{flex-direction:column;align-items:stretch;width:84%}nav button{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid #ffffff22;color:#bbb9c3;text-align:left}nav button:after{content:'›';margin-left:auto;font-size:20px}nav img{width:44px;height:44px;object-fit:cover}nav button:last-child img{border-radius:50%;border:8px solid #18181b;box-shadow:0 0 0 1px #555}button[aria-pressed=true]{color:var(--gold)}nav button[aria-pressed=true] img{outline:1px solid var(--gold);outline-offset:3px}
@@ -25,6 +26,10 @@ nav button:last-child img{border-radius:50%;border:7px solid #15151a;box-shadow:
 @media(max-width:760px){nav{grid-template-columns:repeat(3,1fr);max-width:420px;margin:auto}nav button{font-size:13px}main{display:flex;flex-direction:column;padding-bottom:14px}main section:first-child{display:contents}main section:nth-child(2){width:100%}.buy{order:3;margin-top:3px}h1{margin:4px 0 12px}main section>p{margin-bottom:8px}#stage{height:clamp(255px,42svh,560px)}nav button:last-child img{border-width:4px}}
 
 #hint{color:#c7c4cd;transition:color .65s ease}
+#hint:has(.gesture){margin:5px 0;line-height:1.3;color:#fff4df}
+#hint .gesture{display:block}
+#hint .gesture + .gesture{margin-top:4px}
+#hint .gesture strong{color:var(--gold)}
 #hint.highlight{color:var(--gold);transition:none}
 @media(prefers-reduced-motion:reduce){#hint{transition:none}}
 main{min-height:0;padding:12px 3vw;background:none}main section:first-child{display:block}main section:first-child>*:not(nav){display:none}
@@ -64,9 +69,14 @@ function travel(p,q,time,done){tween(time,t=>{place(p.map((a,j)=>a+(q[j]-a)*t));
 let touchMode=matchMedia('(pointer: coarse)').matches,wasZoomed,hintTimer;
 function updateHint(){
  const zoomed=z>1,hint=$('hint');
+ if(touchMode&&window.frameElement){
+  if(!hint.firstElementChild)hint.innerHTML='<span class="gesture"><strong>One Finger:</strong> ↕︎ Scroll Page · ↔︎ Rotate</span><span class="gesture"><strong>Two Fingers:</strong> Pinch To Zoom · Drag To Move</span>';
+  wasZoomed=zoomed;
+  return;
+ }
  const message=zoomed?'Drag To Move · Reset To Rotate':touchMode?'Drag To Rotate · Pinch To Zoom':'Drag To Rotate · Scroll To Zoom';
  if(hint.textContent!==message)hint.textContent=message;
- if(wasZoomed!==undefined&&wasZoomed!==zoomed){
+ if(!(touchMode&&window.frameElement)&&wasZoomed!==undefined&&wasZoomed!==zoomed){
   clearTimeout(hintTimer);hint.classList.add('highlight');
   hintTimer=setTimeout(()=>hint.classList.remove('highlight'),1350)
  }
@@ -104,10 +114,60 @@ $('plus').onclick=()=>zoom(1.4);$('minus').onclick=()=>zoom(1/1.4);
 stage.ondblclick=e=>{if(e.detail>2)return;let r=stage.getBoundingClientRect();zoom(z>1?1/z:2.4,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)};
 stage.onwheel=e=>{e.preventDefault();let r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.002),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)};
 function drag(a,b,rotate=false){settle();if(z>1&&!rotate){u+=a;v+=b}else{y+=a*240/size;x-=b*180/size}draw()}
-stage.onpointerdown=e=>{if(e.button!==0)return;stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)};
-let pinching=false;
-stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=e=>{pts.delete(e.pointerId);if(!pts.size)pinching=false};
-stage.onpointermove=e=>{let t=pts.get(e.pointerId);if(!t)return;pts.set(e.pointerId,e);let a=e.clientX-t.clientX,b=e.clientY-t.clientY;if(pts.size==2){pinching=true;let q=[...pts.values()].find(f=>f.pointerId!=e.pointerId),d=f=>Math.hypot(f.clientX-q.clientX,f.clientY-q.clientY);let r=stage.getBoundingClientRect();zoom(d(e)/Math.max(1,d(t)),(t.clientX+q.clientX-r.left-r.right)/2,(t.clientY+q.clientY-r.top-r.bottom)/2);if(z>1)drag(a/2,b/2)}else if(!pinching||z>1)drag(a,b,e.shiftKey)};
+// Use the parent orientation because the embedded viewer has its own aspect ratio.
+const portraitPage=window.frameElement&&window.parent.matchMedia('(orientation: portrait)');
+function syncGestures(){
+ stage.style.touchAction=portraitPage?.matches?'pan-y':'none';
+ pts.clear();pinching=false;touchAxis=null;
+}
+let touchAxis=null,pinching=false;
+syncGestures();
+portraitPage?.addEventListener('change',syncGestures);
+// Reserve two-finger gestures for the artwork while leaving single swipes native.
+function reservePinch(e){
+ if(portraitPage?.matches&&e.touches.length>1&&e.cancelable)e.preventDefault();
+}
+stage.addEventListener('touchstart',reservePinch,{passive:false});
+stage.addEventListener('touchmove',reservePinch,{passive:false});
+stage.onpointerdown=e=>{
+ if(e.button!==0)return;
+ if(e.pointerType!=='touch'||!portraitPage?.matches)stage.setPointerCapture(e.pointerId);
+ pts.set(e.pointerId,e);
+ if(pts.size>1)pinching=true;
+};
+stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=e=>{
+ pts.delete(e.pointerId);
+ if(!pts.size){pinching=false;touchAxis=null}
+};
+stage.onpointermove=e=>{
+ const t=pts.get(e.pointerId);
+ if(!t)return;
+ const a=e.clientX-t.clientX,b=e.clientY-t.clientY;
+ if(e.pointerType==='touch'&&window.frameElement&&pts.size===1){
+  if(pinching)return; // Lift both fingers before starting a page swipe.
+  const dx=e.screenX-t.screenX,dy=e.screenY-t.screenY;
+  if(!touchAxis){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<5)return;
+   touchAxis=Math.abs(dy)>=Math.abs(dx)?'page':'art';
+  }
+  pts.set(e.pointerId,e);
+  if(touchAxis==='page'){
+   if(portraitPage?.matches)return;
+   const box=window.frameElement.closest('#pageScroll');
+   const host=box&&box.clientHeight?box:window.parent;
+   host.scrollBy({top:-dy,behavior:'instant'});
+  }else drag(dx,0,true);
+  return;
+ }
+ pts.set(e.pointerId,e);
+ if(pts.size===2){
+  const q=[...pts.values()].find(f=>f.pointerId!==e.pointerId);
+  const d=f=>Math.hypot(f.clientX-q.clientX,f.clientY-q.clientY);
+  const r=stage.getBoundingClientRect();
+  zoom(d(e)/Math.max(1,d(t)),(t.clientX+q.clientX-r.left-r.right)/2,(t.clientY+q.clientY-r.top-r.bottom)/2);
+  if(z>1)drag(a/2,b/2);
+ }else if(pts.size===1&&(!pinching||z>1))drag(a,b,e.shiftKey);
+};
 stage.onkeydown=e=>{let k=e.key;if(k.startsWith('Arrow')){e.preventDefault();drag(k=='ArrowLeft'?-30:k=='ArrowRight'?30:0,k=='ArrowUp'?-30:k=='ArrowDown'?30:0,e.shiftKey)}if(k=='+'||k=='=')zoom(1.4);if(k=='-')zoom(.71);if(k=='Home')select(mode,true)};
 select(0,true);new ResizeObserver(()=>{settle();draw()}).observe(stage);window.onresize=()=>{settle();draw()};
 </script></html>
